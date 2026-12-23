@@ -14,7 +14,6 @@ Full System with Pick & Place Launch File
 
 [사용법]
 ros2 launch frjoco_bringup full_system_pickplace.launch.py
-ros2 launch frjoco_bringup full_system_pickplace.launch.py use_mock_hardware:=false
 
 ============================================================================
 """
@@ -36,7 +35,6 @@ def generate_launch_description():
     bringup_pkg = get_package_share_directory('frjoco_bringup')
 
     declared_arguments = [
-        DeclareLaunchArgument('use_mock_hardware', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('enable_pickplace', default_value='true'),
         DeclareLaunchArgument('enable_nav2', default_value='true'),
@@ -46,7 +44,6 @@ def generate_launch_description():
         DeclareLaunchArgument('gripper_baudrate', default_value='1000000'),
     ]
 
-    use_mock = LaunchConfiguration('use_mock_hardware')
     rviz_arg = LaunchConfiguration('rviz')
 
     # ================================================================
@@ -57,7 +54,6 @@ def generate_launch_description():
             os.path.join(bringup_pkg, 'launch', 'moveit.launch.py')
         ),
         launch_arguments={
-            'use_mock_hardware': use_mock,
             'rviz': rviz_arg,
             'gripper_port': LaunchConfiguration('gripper_port'),
             'gripper_baudrate': LaunchConfiguration('gripper_baudrate'),
@@ -141,7 +137,7 @@ def generate_launch_description():
                             'gripper_open_position': 0.019,
                             'gripper_close_position': -0.01,
                             'gripper_max_effort': 50.0,
-                            'camera_frame': 'd405_color_optical_frame',
+                            'camera_frame': 'd405_optical_frame',
                             'base_frame': 'base_link',
                             'target_frame': 'end_effector_link',
                             'planning_group': 'arm',

@@ -7,7 +7,7 @@ from std_srvs.srv import Trigger, SetBool
 from gripper_sdk.config.params import BAUDRATE as DEFAULT_BAUDRATE
 from gripper_sdk.config.params import MOTOR_IDS as DEFAULT_MOTOR_IDS
 from gripper_sdk.config.params import PORT as DEFAULT_PORT
-from gripper_sdk.core.gripper import Gripper, MockGripper, OperatingMode
+from gripper_sdk.core.gripper import Gripper, OperatingMode
 from gripper_sdk.core.motor_group import MotorGroup
 
 
@@ -19,16 +19,12 @@ class GripperNode(Node):
         self.declare_parameter('baudrate', DEFAULT_BAUDRATE)
         self.declare_parameter('motor_ids', DEFAULT_MOTOR_IDS)
         self.declare_parameter('publish_rate_hz', 50.0)
-        self.declare_parameter('use_mock_hardware', True)
 
         port = self.get_parameter('port').value
         baudrate = int(self.get_parameter('baudrate').value)
         motor_ids = list(self.get_parameter('motor_ids').value)
         publish_rate_hz = float(self.get_parameter('publish_rate_hz').value)
-        use_mock_hardware = self._as_bool(self.get_parameter('use_mock_hardware').value)
-
-        gripper_cls = MockGripper if use_mock_hardware else Gripper
-        self.gripper = gripper_cls(port=port, baudrate=baudrate, motor_ids=motor_ids)
+        self.gripper = Gripper(port=port, baudrate=baudrate, motor_ids=motor_ids)
         self.group = MotorGroup(self.gripper)
 
         self.pub_state = self.create_publisher(Float32MultiArray, 'state', 10)
@@ -39,16 +35,7 @@ class GripperNode(Node):
         self.create_service(SetBool, 'set_mode', self._srv_set_mode)
         self.create_timer(max(0.001, 1.0 / publish_rate_hz), self._publish_state)
 
-        hw_mode = 'mock' if use_mock_hardware else 'real'
-        self.get_logger().info(f'GripperNode ready ({hw_mode}, port={port}, baudrate={baudrate})')
-
-    @staticmethod
-    def _as_bool(value):
-        if isinstance(value, bool):
-            return value
-        if isinstance(value, str):
-            return value.lower() in ('1', 'true', 'yes', 'on')
-        return bool(value)
+        self.get_logger().info(f'GripperNode ready (real, port={port}, baudrate={baudrate})')
 
     def _cb_cmd_current(self, msg: Int32MultiArray):
         motor_ids = self.gripper.motor_ids

@@ -427,11 +427,10 @@
         // ============================================================
         // Publishers
         // ============================================================
-        const cmdVelPub = new ROSLIB.Topic({ ros, name: '/diff_drive_controller/cmd_vel_unstamped', messageType: 'geometry_msgs/Twist' });
-        const targetPointPub = new ROSLIB.Topic({ ros, name: '/target_point', messageType: 'geometry_msgs/PointStamped' });
+        const cmdVelPub = new ROSLIB.Topic({ ros, name: '/mobile/diff_drive_controller/cmd_vel_unstamped', messageType: 'geometry_msgs/Twist' });
         const targetPositionPub = new ROSLIB.Topic({ ros, name: '/target_position', messageType: 'geometry_msgs/Point' });
         const jointDeltaPub = new ROSLIB.Topic({ ros, name: '/arm_teleop/joint_delta', messageType: 'std_msgs/Float64MultiArray' });
-        const jointTrajPub = new ROSLIB.Topic({ ros, name: '/arm_controller/joint_trajectory', messageType: 'trajectory_msgs/JointTrajectory' });
+        const jointTrajPub = new ROSLIB.Topic({ ros, name: '/arm/arm_controller/joint_trajectory', messageType: 'trajectory_msgs/JointTrajectory' });
 
         // ============================================================
         // Joint Teleop - Button Hold (현재 조인트 값에서 delta 만큼 이동)
@@ -545,10 +544,7 @@
             const x = parseFloat(document.getElementById('target-x').value);
             const y = parseFloat(document.getElementById('target-y').value);
             const z = parseFloat(document.getElementById('target-z').value);
-            targetPointPub.publish(new ROSLIB.Message({
-                header: { frame_id: 'd405_optical_frame' },
-                point: { x, y, z }
-            }));
+            targetPositionPub.publish(new ROSLIB.Message({ x, y, z }));
             log(`목표 전송: (${x.toFixed(3)}, ${y.toFixed(3)}, ${z.toFixed(3)})`, 'info');
         }
 
@@ -728,7 +724,7 @@
             // ROS2 파라미터 설정 서비스 호출
             const setParamService = new ROSLIB.Service({
                 ros: ros,
-                name: '/diff_drive_controller/set_parameters',
+                name: '/mobile/diff_drive_controller/set_parameters',
                 serviceType: 'rcl_interfaces/srv/SetParameters'
             });
             

@@ -10,8 +10,6 @@ def generate_launch_description():
     gripper_launch = PathJoinSubstitution([FindPackageShare('gripper_sdk'), 'launch', 'gripper.launch.py'])
 
     return LaunchDescription([
-        DeclareLaunchArgument('arm_use_mock_hardware', default_value='true'),
-        DeclareLaunchArgument('gripper_use_mock_hardware', default_value='true'),
         DeclareLaunchArgument('gripper_port', default_value='/dev/ttyUSB0'),
         DeclareLaunchArgument('gripper_baudrate', default_value='1000000'),
         IncludeLaunchDescription(
@@ -20,7 +18,6 @@ def generate_launch_description():
                 'namespace': 'arm',
                 'controller_manager_name': '/arm/controller_manager',
                 'frame_prefix': 'arm/',
-                'use_mock_hardware': LaunchConfiguration('arm_use_mock_hardware'),
                 'auto_home': 'false',
                 'rviz': 'false',
             }.items(),
@@ -31,7 +28,6 @@ def generate_launch_description():
                 'namespace': 'gripper',
                 'port': LaunchConfiguration('gripper_port'),
                 'baudrate': LaunchConfiguration('gripper_baudrate'),
-                'use_mock_hardware': LaunchConfiguration('gripper_use_mock_hardware'),
             }.items(),
         ),
     ])

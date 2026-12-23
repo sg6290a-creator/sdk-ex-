@@ -1,8 +1,7 @@
 """
 Mobile Manipulator MoveIt Demo Launch File
 
-RViz only demo with fake controllers for arm motion planning.
-No Gazebo required - uses mock_components/GenericSystem.
+RViz-only planning demo without ros2_control startup.
 
 Usage:
     ros2 launch mobile_manipulator_moveit_config demo.launch.py
@@ -11,9 +10,8 @@ Usage:
 import os
 import yaml
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, RegisterEventHandler, TimerAction
+from launch.actions import DeclareLaunchArgument, TimerAction
 from launch.conditions import IfCondition
-from launch.event_handlers import OnProcessExit
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
@@ -114,9 +112,6 @@ def generate_launch_description():
     # Sensor configuration for 3D perception - DISABLED
     sensors_config = {}  # 비어있음 = 옥토맵 비활성화
 
-    # ros2_controllers config path
-    ros2_controllers_path = os.path.join(moveit_config_pkg, "config", "ros2_controllers.yaml")
-
     # ========== NODES ==========
 
     # Robot State Publisher
@@ -125,70 +120,6 @@ def generate_launch_description():
         executable="robot_state_publisher",
         output="screen",
         parameters=[robot_description, {"use_sim_time": use_sim_time}],
-    )
-
-    # ros2_control_node (fake hardware)
-    ros2_control_node = Node(
-        package="controller_manager",
-        executable="ros2_control_node",
-        parameters=[robot_description, ros2_controllers_path, {"use_sim_time": use_sim_time}],
-        output="screen",
-        arguments=["--ros-args", "--log-level", log_level],
-    )
-
-    # Joint State Broadcaster - use --inactive flag to avoid auto-configure issue
-    joint_state_broadcaster_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=[
-            "joint_state_broadcaster",
-            "--controller-manager", "/controller_manager",
-        ],
-        output="screen",
-    )
-
-    # Arm Controller
-    arm_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=[
-            "arm_controller",
-            "--controller-manager", "/controller_manager",
-        ],
-        output="screen",
-    )
-
-    # Gripper Controller
-    gripper_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=[
-            "gripper_controller",
-            "--controller-manager", "/controller_manager",
-        ],
-        output="screen",
-    )
-
-    # Delay spawners to ensure controller_manager is ready
-    delay_joint_state_broadcaster = TimerAction(
-        period=2.0,
-        actions=[joint_state_broadcaster_spawner],
-    )
-
-    # Delay arm controller after joint_state_broadcaster
-    delay_arm_controller = RegisterEventHandler(
-        event_handler=OnProcessExit(
-            target_action=joint_state_broadcaster_spawner,
-            on_exit=[arm_controller_spawner],
-        )
-    )
-
-    # Delay gripper controller after arm controller
-    delay_gripper_controller = RegisterEventHandler(
-        event_handler=OnProcessExit(
-            target_action=arm_controller_spawner,
-            on_exit=[gripper_controller_spawner],
-        )
     )
 
     # Move Group
@@ -212,8 +143,7 @@ def generate_launch_description():
         arguments=["--ros-args", "--log-level", log_level],
     )
 
-    # Delay move_group to ensure controllers are ready
-    delay_move_group = TimerAction(period=6.0, actions=[move_group_node])
+    delay_move_group = TimerAction(period=2.0, actions=[move_group_node])
 
     # RViz
     rviz_config_file = os.path.join(moveit_config_pkg, "config", "moveit.rviz")
@@ -239,10 +169,6 @@ def generate_launch_description():
     return LaunchDescription(
         declared_arguments + [
             robot_state_pub,
-            ros2_control_node,
-            delay_joint_state_broadcaster,
-            delay_arm_controller,
-            delay_gripper_controller,
             delay_move_group,
             delay_rviz,
         ]

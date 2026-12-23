@@ -27,7 +27,6 @@ def generate_launch_description():
         DeclareLaunchArgument('motor3_id', default_value='3'),
         DeclareLaunchArgument('motor4_id', default_value='4'),
         DeclareLaunchArgument('auto_home', default_value='true'),
-        DeclareLaunchArgument('use_mock_hardware', default_value='false'),
         DeclareLaunchArgument('use_sim_time', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='true'),
     ]
@@ -42,7 +41,6 @@ def generate_launch_description():
         ' motor3_id:=', LaunchConfiguration('motor3_id'),
         ' motor4_id:=', LaunchConfiguration('motor4_id'),
         ' auto_home:=', LaunchConfiguration('auto_home'),
-        ' use_mock_hardware:=', LaunchConfiguration('use_mock_hardware'),
     ])
     robot_description = {'robot_description': ParameterValue(robot_description_content, value_type=str)}
 

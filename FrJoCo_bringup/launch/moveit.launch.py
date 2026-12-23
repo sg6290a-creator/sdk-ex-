@@ -12,7 +12,6 @@ SDK 기반 통합 MoveIt2 런치 파일
 
 [사용법]
 ros2 launch frjoco_bringup moveit.launch.py
-ros2 launch frjoco_bringup moveit.launch.py use_mock_hardware:=false
 
 ============================================================================
 """
@@ -47,14 +46,12 @@ def generate_launch_description():
     # Launch Arguments
     # ================================================================
     declared_arguments = [
-        DeclareLaunchArgument('use_mock_hardware', default_value='true'),
         DeclareLaunchArgument('gripper_port', default_value='/dev/ttyUSB0'),
         DeclareLaunchArgument('gripper_baudrate', default_value='1000000'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('use_sim_time', default_value='false'),
     ]
 
-    use_mock = LaunchConfiguration('use_mock_hardware')
     rviz_arg = LaunchConfiguration('rviz')
     use_sim_time = LaunchConfiguration('use_sim_time')
 
@@ -68,9 +65,6 @@ def generate_launch_description():
             ])
         ),
         launch_arguments={
-            'arm_use_mock_hardware': use_mock,
-            'mobile_use_mock_hardware': use_mock,
-            'gripper_use_mock_hardware': use_mock,
             'gripper_port': LaunchConfiguration('gripper_port'),
             'gripper_baudrate': LaunchConfiguration('gripper_baudrate'),
         }.items(),

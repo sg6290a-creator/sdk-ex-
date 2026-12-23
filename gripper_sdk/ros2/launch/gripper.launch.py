@@ -19,7 +19,6 @@ def generate_launch_description():
         DeclareLaunchArgument('namespace', default_value='gripper'),
         DeclareLaunchArgument('port', default_value='/dev/ttyUSB0'),
         DeclareLaunchArgument('baudrate', default_value='1000000'),
-        DeclareLaunchArgument('use_mock_hardware', default_value='true'),
         DeclareLaunchArgument('enable_action_server', default_value='true'),
 
         # --- gripper driver node ---
@@ -32,7 +31,6 @@ def generate_launch_description():
             parameters=[{
                 'port': LaunchConfiguration('port'),
                 'baudrate': ParameterValue(LaunchConfiguration('baudrate'), value_type=int),
-                'use_mock_hardware': ParameterValue(LaunchConfiguration('use_mock_hardware'), value_type=bool),
             }],
         ),
 

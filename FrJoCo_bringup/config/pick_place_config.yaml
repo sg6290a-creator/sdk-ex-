@@ -35,7 +35,7 @@ pick_place_controller:
     gripper_planning_time: 3.0    # 그리퍼 계획 시간 제한
     
     # Topic names
-    target_topic: "/target_point"
+    target_topic: "/target_position"
     status_topic: "/pick_place_status"
     
     # MoveIt configuration - fr_arm specific group names from SRDF

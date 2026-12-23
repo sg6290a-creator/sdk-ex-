@@ -10,8 +10,8 @@ Arm Teleop Node - 4DOF 로봇팔 텔레옵 제어
 - /arm_teleop/joint_delta (std_msgs/Float64MultiArray): 각 조인트 증감값 [j1, j2, j3, j4]
 - /arm_teleop/joint_cmd (std_msgs/Float64MultiArray): 각 조인트 절대값 [j1, j2, j3, j4]
 
-[발행 토픽]
-- /arm_controller/joint_trajectory (trajectory_msgs/JointTrajectory)
+    [발행 토픽]
+    - /arm/arm_controller/joint_trajectory (trajectory_msgs/JointTrajectory)
 
 ============================================================================
 """
@@ -89,7 +89,7 @@ class ArmTeleop(Node):
         # Publisher: joint trajectory
         self.traj_pub = self.create_publisher(
             JointTrajectory,
-            '/arm_controller/joint_trajectory',
+            '/arm/arm_controller/joint_trajectory',
             10
         )
 

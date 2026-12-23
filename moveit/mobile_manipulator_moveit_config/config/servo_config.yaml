@@ -24,7 +24,7 @@ moveit_servo:
   joint_command_in_topic: ~/delta_joint_cmds
   
   ## Outgoing command topics
-  command_out_topic: /arm_controller/joint_trajectory
+  command_out_topic: /arm/arm_controller/joint_trajectory
   status_topic: ~/status
   
   ## Command type (trajectory_msgs/JointTrajectory or std_msgs/Float64MultiArray)

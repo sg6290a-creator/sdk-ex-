@@ -27,7 +27,6 @@ def generate_launch_description():
         DeclareLaunchArgument('wheelbase', default_value='0.44'),
         DeclareLaunchArgument('gear_ratio', default_value='15'),
         DeclareLaunchArgument('poles', default_value='10'),
-        DeclareLaunchArgument('use_mock_hardware', default_value='false'),
         DeclareLaunchArgument('use_sim_time', default_value='false'),
     ]
 
@@ -37,7 +36,6 @@ def generate_launch_description():
     robot_description_content = ParameterValue(
         Command([
             'xacro ', urdf_file,
-            ' use_mock_hardware:=', LaunchConfiguration('use_mock_hardware'),
             ' port_front:=', LaunchConfiguration('port_front'),
             ' port_rear:=', LaunchConfiguration('port_rear'),
             ' baudrate:=', LaunchConfiguration('baudrate'),

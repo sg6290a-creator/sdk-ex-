@@ -8,7 +8,6 @@
   <xacro:arg name="motor3_id" default="3"/>
   <xacro:arg name="motor4_id" default="4"/>
   <xacro:arg name="auto_home" default="true"/>
-  <xacro:arg name="use_mock_hardware" default="false"/>
 
   <xacro:include filename="$(find arm_sdk)/urdf/arm_only/arm_standalone.urdf.xacro"/>
   <xacro:include filename="$(find arm_sdk)/urdf/ros2_control_arm_sdk.urdf.xacro"/>
@@ -21,6 +20,5 @@
     motor2_id="$(arg motor2_id)"
     motor3_id="$(arg motor3_id)"
     motor4_id="$(arg motor4_id)"
-    auto_home="$(arg auto_home)"
-    use_mock_hardware="$(arg use_mock_hardware)"/>
+    auto_home="$(arg auto_home)"/>
 </robot>

@@ -3,10 +3,10 @@ moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControll
 
 moveit_simple_controller_manager:
   controller_names:
-    - arm_controller
+    - /arm/arm_controller
     - gripper_controller
 
-  arm_controller:
+  /arm/arm_controller:
     type: FollowJointTrajectory
     action_ns: follow_joint_trajectory
     default: true

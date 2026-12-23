@@ -329,14 +329,10 @@ arm 모델 안에는 gripper finger joint도 있습니다.
 - CAN 및 motor 설정을 hardware param으로 전달
 - 각 joint에 대해 command/state interface 노출
 
-실제 하드웨어일 때:
+실제 하드웨어에서는:
 
 - command interfaces: `position`, `velocity`, `effort`
 - state interfaces: `position`, `velocity`, `effort`
-
-mock 하드웨어일 때:
-
-- `mock_components/GenericSystem` 사용
 
 즉 URDF는 단순히 형상만 설명하는 파일이 아닙니다.
 ROS가 하드웨어를 어떻게 바라볼지도 함께 정의합니다.
@@ -523,10 +519,7 @@ wheel joint:
 
 ### 8.3 mobile `ros2_control` 선언
 
-xacro 안에서는:
-
-- 실제 하드웨어 plugin: `mobile_sdk/MobileSystemInterface`
-- mock 하드웨어 plugin: `mock_components/GenericSystem`
+xacro 안에서는 실제 하드웨어 plugin으로 `mobile_sdk/MobileSystemInterface`를 사용합니다.
 
 mobile base는 아래 인터페이스를 노출합니다.
 
@@ -683,7 +676,7 @@ MoveIt 또는 web UI
 
 주요 책임:
 
-- 실제 gripper 또는 mock gripper 객체 생성
+- 실제 gripper 객체 생성
 - gripper state 발행
 - position/current command 수신
 - enable/disable, mode service 제공
@@ -1023,7 +1016,7 @@ colcon list
 사용 가능한 패키지를 보여줍니다.
 
 ```bash
-ros2 launch frjoco_bringup full_system_pickplace.launch.py use_mock_hardware:=true
+ros2 launch frjoco_bringup full_system_pickplace.launch.py
 ```
 
 전체 시스템이 어떻게 조립되는지 보기 위한 가장 좋은 단일 명령입니다.

@@ -165,7 +165,7 @@ class TopicPickAndPlace(Node):
         )
 
         self.arm_trajectory_client = ActionClient(
-            self, FollowJointTrajectory, '/arm_controller/follow_joint_trajectory',
+            self, FollowJointTrajectory, '/arm/arm_controller/follow_joint_trajectory',
             callback_group=self.callback_group
         )
         
